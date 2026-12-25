@@ -1,0 +1,17 @@
+{
+  "name": "mimizu-pond",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node tools/build.js",
+    "serve": "npx --yes http-server -p 8080 -c-1 .",
+    "test": "node --test tests/logic.test.js tests/balance.test.js tests/rush.test.js",
+    "test:screen": "node tests/screens.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1",
+    "three": "0.187.0"
+  }
+}

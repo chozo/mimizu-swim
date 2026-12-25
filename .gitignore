@@ -1,0 +1,11 @@
+# プロジェクトでは .gitignore という名前で置く
+node_modules/
+dist/
+shots/
+tests/.*.log
+.DS_Store
+.env
+.env.*
+.wrangler/
+
+claude-*.log

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d2a2a">
+<title>ミミズ、池を泳いで渡れ！</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0b2222;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+body{display:flex;align-items:center;justify-content:center;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:relative;height:min(100dvh,177.78vw);aspect-ratio:9/16;overflow:hidden;background:#123b3b;container-type:size;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top)*.4 + 2.2cqh) 5cqw 0;pointer-events:none;color:#10302f;transition:opacity .3s}
+#row{display:flex;justify-content:space-between;align-items:baseline}
+#dist{font-size:9.6cqw;font-weight:800;letter-spacing:-.02em;line-height:1}
+#dist small{font-size:4cqw;font-weight:700;margin-left:.6cqw;letter-spacing:0}
+#dodge{font-size:4cqw;font-weight:700}
+#dodge b{font-size:7.4cqw;font-weight:800;margin-left:1.4cqw;display:inline-block}
+#dodge b.pop{animation:pop .28s ease-out}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+#bar{height:.55cqh;margin-top:1cqh;border-radius:9px;background:rgba(16,48,47,.2);overflow:hidden}
+#fill{height:100%;width:100%;background:#c4513f;transform-origin:left;transform:scaleX(0)}
+#hint{position:absolute;left:4cqw;right:4cqw;bottom:2.4cqh;text-align:center;font-size:4cqw;font-weight:700;line-height:1.45;color:#fff6df;text-shadow:0 1px 3px #000a,0 0 12px #0008;opacity:0;transition:opacity .25s;pointer-events:none}
+#hint.on{opacity:1}
+#float{position:absolute;inset:0;pointer-events:none}
+#float span{position:absolute;font-weight:800;font-size:4.6cqw;color:#fffbe6;text-shadow:0 1px 4px #0a3030cc;animation:fl .8s ease-out forwards;white-space:nowrap}
+@keyframes fl{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-7cqh);opacity:0}}
+.scr{position:absolute;inset:0;display:none;pointer-events:none}
+.scr.on{display:block}
+#title h1{position:absolute;top:21cqh;right:8cqw;writing-mode:vertical-rl;font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","Noto Serif CJK JP","Noto Sans CJK JP",serif;font-weight:900;line-height:1.16;color:#fffaf0;text-shadow:0 2px 14px #06282a99}
+#title h1 .a{font-size:15.5cqw;display:block}
+#title h1 .b{font-size:9.6cqw;display:block;margin-top:11cqh}
+#title p{position:absolute;left:8cqw;right:8cqw;bottom:19.5cqh;font-size:4.1cqw;font-weight:600;line-height:1.75;text-shadow:0 1px 6px #06282a}
+button{font:inherit;pointer-events:auto;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffd9a0;outline-offset:3px}
+.go{position:absolute;left:8cqw;right:8cqw;bottom:8.5cqh;height:8.4cqh;border-radius:4.2cqh;background:#d65f49;color:#fff;font-weight:800;font-size:5.6cqw;box-shadow:0 .7cqh 0 #8b3225}
+.go:active{transform:translateY(.4cqh);box-shadow:0 .3cqh 0 #8b3225}
+#end{background:linear-gradient(#0a2526e0,#0a2526b0 60%,#0a2526e0)}
+#end.clear{background:linear-gradient(#0a252600 25%,#0a2526c8 55%,#0a2526f0)}
+#end .in{position:absolute;left:8cqw;right:8cqw;top:20cqh}
+#end.clear .in{top:auto;bottom:29cqh}
+#end h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Sans CJK JP",serif;font-size:10cqw;font-weight:900;line-height:1.3}
+#end .why{font-size:4.1cqw;line-height:1.7;margin-top:1.6cqh;color:#dcebe4}
+#end dl{display:flex;gap:9cqw;margin-top:4cqh}
+#end.clear dl{margin-top:2.4cqh}
+#end dt{font-size:3.8cqw;color:#b6d2c8;font-weight:600}
+#end dd{margin:0;font-size:13cqw;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+#end dd small{font-size:5cqw;margin-left:1cqw;letter-spacing:0}
+#back{position:absolute;left:30cqw;right:30cqw;bottom:2cqh;height:5.4cqh;background:none;color:#dcebe4;font-weight:600;font-size:4cqw}
+#end .go{bottom:10cqh}
+#snd{position:absolute;right:3.5cqw;bottom:1.6cqh;min-width:44px;height:44px;padding:0 1cqw;background:none;color:#fff6df;font-size:3.6cqw;font-weight:700;text-shadow:0 1px 4px #000a;display:none}
+#snd.on{display:block}
+#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:10cqw;text-align:center;line-height:1.7;background:#123b3b}
+@media (prefers-reduced-motion:reduce){#dodge b.pop,#float span{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="hud" style="opacity:0"><div id="row"><div id="dist" class="num"><span id="dv">0.0</span><small id="gv">/ 50.0m</small></div><div id="dodge" class="num">回避<b id="nv">0</b></div></div><div id="bar"><div id="fill"></div></div></div>
+  <div id="float"></div><div id="hint"></div>
+  <div id="title" class="scr"><h1><span class="a">ミミズ、</span><span class="b">池を泳いで渡れ！</span></h1>
+    <p>ドラッグで上下と前後に泳ぐ。<br>口に触れたら、食べられる。</p><button class="go" id="bStart">泳ぎだす</button></div>
+  <div id="end" class="scr"><div class="in"><h2 id="eh"></h2><div class="why" id="ew"></div>
+    <dl><div><dt>距離</dt><dd class="num"><span id="ed"></span><small>m</small></dd></div><div><dt>回避</dt><dd class="num"><span id="en"></span><small>回</small></dd></div></dl></div>
+    <button class="go" id="bRetry"></button><button id="back">タイトルへ</button></div>
+  <button id="snd" aria-pressed="true">音 入</button>
+  <div id="err">この端末では3D表示（WebGL）を開始できませんでした。別のブラウザでお試しください。</div>
+</div>
+<script>/*__THREE__*/</script>
+<script>/*__LOGIC__*/</script>
+<script>/*__MAIN__*/</script>
+</body>
+</html>
