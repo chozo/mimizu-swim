@@ -1,4 +1,5 @@
 // index.html を生成：src/game.html に three.js（node_modules）と src/logic.js・main.js をインライン化する。
+// あわせて、公開用の dist/mimizu-swim/（favicon の <link> を足した index.html ＋ public/ の中身）を作る。
 // Three.js r18x は ESM のみなので、import/export を外して classic script（window.THREE）に変換する。
 const fs = require('fs');
 const path = require('path');
@@ -62,3 +63,14 @@ if (/<script[^>]+src=|<link[^>]+href=|(src|href)\s*=\s*["']https?:|url\(\s*["']?
 }
 fs.writeFileSync(path.join(ROOT, 'index.html'), html);
 console.log(`built index.html (${(Buffer.byteLength(html) / 1024 / 1024).toFixed(2)} MB, three ${threeVersion})`);
+
+// 公開用：https://game.chozo.net/mimizu-swim/ が dist/mimizu-swim/index.html に対応する。dist/ は毎回空にするので直接編集しない。
+// ルートの index.html は外部参照なしの単一ファイルのままにし、favicon の <link> は公開用だけに足す。
+const SLUG = 'mimizu-swim', DIST = path.join(ROOT, 'dist', SLUG), PUB = path.join(ROOT, 'public');
+if (html.split('</title>').length !== 2) throw new Error('</title>');
+fs.rmSync(path.join(ROOT, 'dist'), { recursive: true, force: true });
+fs.mkdirSync(DIST, { recursive: true });
+fs.writeFileSync(path.join(DIST, 'index.html'), html.replace('</title>', '</title>\n<link rel="icon" href="./favicon.svg" type="image/svg+xml">'));
+fs.cpSync(PUB, DIST, { recursive: true, filter: f => !f.endsWith('.DS_Store') });
+for (const f of ['favicon.svg', 'ogp.png']) if (!fs.existsSync(path.join(DIST, f))) { console.error(`ERROR: public/${f} is missing`); process.exit(1); }
+console.log(`built dist/${SLUG}/`);

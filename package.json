@@ -1,17 +1,22 @@
 {
-  "name": "mimizu-pond",
+  "name": "mimizu-swim",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node tools/build.js",
-    "serve": "npx --yes http-server -p 8080 -c-1 .",
+    "serve": "npm run build && npx --yes http-server -p 8080 -c-1 dist/mimizu-swim",
     "test": "node --test tests/logic.test.js tests/balance.test.js tests/rush.test.js",
-    "test:screen": "node tests/screens.js"
+    "test:screen": "node tests/screens.js",
+    "ogp": "npm run build && node tools/ogp/make-ogp.mjs && npm run build",
+    "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
     "playwright-core": "1.65.1",
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "wrangler": "^4.177.0"
   }
 }

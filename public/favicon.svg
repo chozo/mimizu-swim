@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- ミミズスイム: 池の水面の下を右へ泳ぐミミズ -->
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fe6cf"/>
+      <stop offset="1" stop-color="#14606a"/>
+    </linearGradient>
+    <clipPath id="t"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#t)">
+    <rect width="64" height="64" fill="#e3f3f2"/>
+    <path d="M0 15q8-5 16 0t16 0 16 0 16 0v49H0z" fill="url(#w)"/>
+    <path d="M10 44C16 26 25 28 31 38S47 50 53 31" fill="none" stroke="#5e1d17" stroke-width="15" stroke-linecap="round"/>
+    <path d="M10 44C16 26 25 28 31 38S47 50 53 31" fill="none" stroke="#d65f49" stroke-width="10.500" stroke-linecap="round"/>
+    <path d="M37.500 44.300q3 1.300 5.500 .4" fill="none" stroke="#ffc2a0" stroke-width="10.500"/>
+  </g>
+</svg>

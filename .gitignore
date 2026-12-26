@@ -1,4 +1,3 @@
-# プロジェクトでは .gitignore という名前で置く
 node_modules/
 dist/
 shots/
@@ -9,3 +8,4 @@ tests/.*.log
 .wrangler/
 
 claude-*.log
+.dev.vars*

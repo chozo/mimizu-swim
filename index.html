@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d2a2a">
-<title>ミミズ、池を泳いで渡れ！</title>
+<title>ミミズスイム</title>
+<meta name="description" content="池の断面を右へ泳ぎ、鯉・フナ・亀・カモ・カワセミの口をかわして50m先の向こう岸を目指す3Dミニゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ミミズスイム">
+<meta property="og:title" content="ミミズスイム">
+<meta property="og:description" content="池の断面を右へ泳ぎ、鯉・フナ・亀・カモ・カワセミの口をかわして50m先の向こう岸を目指す3Dミニゲーム。">
+<meta property="og:url" content="https://game.chozo.net/mimizu-swim/">
+<meta property="og:image" content="https://game.chozo.net/mimizu-swim/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="「ミミズスイム」。光の差す池の中を泳ぐミミズに、口を開けた鯉が正面から迫る。">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#0b2222;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
@@ -29,9 +41,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 @keyframes fl{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-7cqh);opacity:0}}
 .scr{position:absolute;inset:0;display:none;pointer-events:none}
 .scr.on{display:block}
-#title h1{position:absolute;top:21cqh;right:8cqw;writing-mode:vertical-rl;font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","Noto Serif CJK JP","Noto Sans CJK JP",serif;font-weight:900;line-height:1.16;color:#fffaf0;text-shadow:0 2px 14px #06282a99}
-#title h1 .a{font-size:15.5cqw;display:block}
-#title h1 .b{font-size:9.6cqw;display:block;margin-top:11cqh}
+#title h1{position:absolute;top:21cqh;right:8cqw;writing-mode:vertical-rl;font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","Noto Serif CJK JP","Noto Sans CJK JP",serif;font-weight:900;font-size:16cqw;line-height:1.16;white-space:nowrap;color:#fffaf0;text-shadow:0 2px 14px #06282a99}
 #title p{position:absolute;left:8cqw;right:8cqw;bottom:19.5cqh;font-size:4.1cqw;font-weight:600;line-height:1.75;text-shadow:0 1px 6px #06282a}
 button{font:inherit;pointer-events:auto;cursor:pointer;border:0;touch-action:manipulation}
 button:focus-visible{outline:3px solid #ffd9a0;outline-offset:3px}
@@ -61,7 +71,7 @@ button:focus-visible{outline:3px solid #ffd9a0;outline-offset:3px}
   <canvas id="cv"></canvas>
   <div id="hud" style="opacity:0"><div id="row"><div id="dist" class="num"><span id="dv">0.0</span><small id="gv">/ 50.0m</small></div><div id="dodge" class="num">回避<b id="nv">0</b></div></div><div id="bar"><div id="fill"></div></div></div>
   <div id="float"></div><div id="hint"></div>
-  <div id="title" class="scr"><h1><span class="a">ミミズ、</span><span class="b">池を泳いで渡れ！</span></h1>
+  <div id="title" class="scr"><h1>ミミズスイム</h1>
     <p>ドラッグで上下と前後に泳ぐ。<br>口に触れたら、食べられる。</p><button class="go" id="bStart">泳ぎだす</button></div>
   <div id="end" class="scr"><div class="in"><h2 id="eh"></h2><div class="why" id="ew"></div>
     <dl><div><dt>距離</dt><dd class="num"><span id="ed"></span><small>m</small></dd></div><div><dt>回避</dt><dd class="num"><span id="en"></span><small>回</small></dd></div></dl></div>

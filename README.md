@@ -1,4 +1,4 @@
-# ミミズ、池を泳いで渡れ！
+# ミミズスイム
 
 池の断面を右へ泳ぎ、5種の捕食者の「口」をかわして50m先の向こう岸を目指す、縦画面（9:16）の3Dミニゲーム。仕様は [SPEC.md](SPEC.md)。
 参考ゲームは「逃げろ！鹿せんべい」（距離制＋回避カウンタ形式）。
@@ -25,24 +25,48 @@
 
 終盤は表示や演出を変えず、出現頻度と速度だけが上がる。5種すべてが約半分の間隔（設定0.8秒、実測 約1.0秒。27〜35.5mは実測 約2.0秒）、1.15倍の速さで襲ってくる。予告の長さと攻撃どうしの最低間隔は縮めない。新しい敵は種類ごとに45.5〜48mで止まる。数値は `CFG.rush`、詳細は [SPEC.md](SPEC.md)。
 
-## 開発（Mac mini の Claude Code への引き継ぎ）
+## 開発
 
-このリポジトリは Muse の VM 上の Claude Code（Opus 5.6）が 2026-12-22〜25 に制作した試作の引き継ぎ用です。以後の開発は Mac mini の Claude Code が担当します。
+Muse の VM 上の Claude Code（Opus 5.6）が 2026-12-22〜25 に制作した試作を引き継いだもの。以後の開発は Mac mini の Claude Code が担当する。Node.js 22 以上が必要。
 
 ```bash
 npm ci
-npm run build        # src/ → index.html（index.html は直接編集しない。自動生成される）
+npm run build        # src/ → index.html と公開用の dist/mimizu-swim/（どちらも直接編集しない。自動生成される）
+npm run serve        # ビルドして http://localhost:8080/ で配信（favicon・OGP 画像つき）
 npm test             # ルールと難易度（ブラウザ不要）。現在 27件すべて合格
 npm run test:screen  # 画面テスト（PW_CHROME_PATH または Google Chrome が必要）。画像は shots/（git管理外）
-npm run serve
+npm run ogp          # OGP 画像 public/ogp.png を作り直す
+npm run deploy       # ビルドして Cloudflare Workers に公開
 node tests/bots.js   # 戦略ごとのクリア率を測る
 ```
 
-- `src/logic.js`：ルール（描画・音・実時間に依存しない）。調整値は先頭の `CFG`（ダイブは `CFG.dive`、所要時間は `end: 1.7` 秒）
-- `src/main.js`：3D・音・操作　／　`src/game.html`：画面の文字と配置
-- `tools/build.js`：ビルド（src/ を index.html にまとめる）
-- `index.html?debug` で `window.__game`（`manual` / `step` / `state` など）、`&hold` で時間を止めて開く
-- 制作経緯の依頼文は `PROMPT_dive.md` / `PROMPT_dive_fix.md` に残してある
+`src/` を変えたら、画面テストの前に `npm run build` を実行する（画面テストはルートの `index.html` を開く）。
+
+### ファイル構成
+
+```text
+index.html             生成物。外部参照なしの単一ファイル（これだけで遊べる）
+src/game.html          画面の文字と配置、OGP のメタタグ
+src/logic.js           ルール（描画・音・実時間に依存しない）。調整値は先頭の CFG（ダイブは CFG.dive、所要時間は end: 1.7 秒）
+src/main.js            3D・音・操作
+public/                favicon.svg / ogp.png（公開ルート直下に置く）
+tests/                 自動テスト、自動操作のボット（bots.js）、ブラウザの起動（pw.js）
+tools/build.js         ビルド（src/ と three.js を index.html にまとめ、dist/ を作る）
+tools/ogp/             OGP 画像の生成
+wrangler.jsonc         Cloudflare Workers の公開設定
+SPEC.md                仕様
+PROMPT_*.md            制作経緯の依頼文
+dist/ shots/           生成物（git管理外）
+```
+
+`index.html?debug` で `window.__game`（`manual` / `step` / `state` など）が使え、`&hold` を足すと時間を止めて開く。
+
+### 公開（Cloudflare Workers）
+
+まだ公開していない。公開先は `https://game.chozo.net/mimizu-swim/` の予定で、Worker 名は `mimizu-swim`、受け持つルートは `game.chozo.net/mimizu-swim` と `game.chozo.net/mimizu-swim/*` だけ（workers.dev は使わない）。`npx wrangler deploy --dry-run` で事前に確認し、`npm run deploy` で公開する。GitHub への push だけでは公開されない。
+
+- `dist/mimizu-swim/` は、`index.html` に favicon の `<link>` を足し、`public/` の中身をコピーしたもの。
+- `public/ogp.png`（1200×630）は、鯉が突進してくるゲーム画面に題名と公開URLを重ねたもの。`public/favicon.svg` は水面の下を泳ぐミミズ。
 
 ### 検証済み（2026-12-25 時点）
 
@@ -63,4 +87,12 @@ node tests/bots.js   # 戦略ごとのクリア率を測る
 - iPhone 実機での速さ・操作感・音の聞こえ方（1フレーム約18.5万三角形と多めで、重さが懸念）
 - 人が遊んだときの難易度（上記クリア率は自動操作の値。終盤がきつすぎる／ぬるい場合は `CFG.rush` の `interval`・`speed`・`cap` で調整）
 - 「回避！」文字が通常速度で正しい位置に出るか
-- 未公開（game.chozo.net への公開、Notion「ゲーム」DB登録はまだ）。通し番号、公開用の favicon・OGP 画像も未定
+- 未公開（game.chozo.net への公開、ゲーム一覧への掲載、Notion「ゲーム」DB登録、告知動画はまだ）。フォルダの通し番号は 046
+
+## ライセンス
+
+[MIT License](./LICENSE)（Copyright (c) 2026 chozo）です。改変・再配布・商用利用ができます。利用するときは、著作権表示とライセンス文を残してください。
+
+three.js（MIT License、Copyright 2010-2025 three.js authors）を `index.html` に内蔵しています。
+
+「ミミズスイム」「chozo」の名前やロゴを、作者が関わっているように見える形で使わないでください。
