@@ -63,7 +63,7 @@ dist/ shots/           生成物（git管理外）
 
 ### 公開（Cloudflare Workers）
 
-まだ公開していない。公開先は `https://game.chozo.net/mimizu-swim/` の予定で、Worker 名は `mimizu-swim`、受け持つルートは `game.chozo.net/mimizu-swim` と `game.chozo.net/mimizu-swim/*` だけ（workers.dev は使わない）。`npx wrangler deploy --dry-run` で事前に確認し、`npm run deploy` で公開する。GitHub への push だけでは公開されない。
+公開URLは <https://game.chozo.net/mimizu-swim/>（2026-12-26 公開）。Worker 名は `mimizu-swim`、受け持つルートは `game.chozo.net/mimizu-swim` と `game.chozo.net/mimizu-swim/*` だけ（workers.dev は使わない）。`npx wrangler deploy --dry-run` で事前に確認し、`npm run deploy` で公開する。GitHub への push だけでは公開されない。
 
 - `dist/mimizu-swim/` は、`index.html` に favicon の `<link>` を足し、`public/` の中身をコピーしたもの。
 - `public/ogp.png`（1200×630）は、鯉が突進してくるゲーム画面に題名と公開URLを重ねたもの。`public/favicon.svg` は水面の下を泳ぐミミズ。
@@ -87,7 +87,7 @@ dist/ shots/           生成物（git管理外）
 - iPhone 実機での速さ・操作感・音の聞こえ方（1フレーム約18.5万三角形と多めで、重さが懸念）
 - 人が遊んだときの難易度（上記クリア率は自動操作の値。終盤がきつすぎる／ぬるい場合は `CFG.rush` の `interval`・`speed`・`cap` で調整）
 - 「回避！」文字が通常速度で正しい位置に出るか
-- 未公開（game.chozo.net への公開、ゲーム一覧への掲載、Notion「ゲーム」DB登録、告知動画はまだ）。フォルダの通し番号は 046
+- ゲーム一覧への掲載、Notion「ゲーム」DB登録、告知動画はまだ。フォルダの通し番号は 046
 
 ## ライセンス
 
