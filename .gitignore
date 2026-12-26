@@ -9,3 +9,6 @@ tests/.*.log
 
 claude-*.log
 .dev.vars*
+
+# 告知動画の BGM（npm run promo で毎回作り直す）
+tools/promo/bgm.wav

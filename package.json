@@ -12,9 +12,11 @@
     "test": "node --test tests/logic.test.js tests/balance.test.js tests/rush.test.js",
     "test:screen": "node tests/screens.js",
     "ogp": "npm run build && node tools/ogp/make-ogp.mjs && npm run build",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "promo": "npm run build && node tools/promo/make-bgm.mjs && node tools/promo/record.mjs"
   },
   "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
     "playwright-core": "1.65.1",
     "three": "0.187.0",
     "wrangler": "^4.177.0"

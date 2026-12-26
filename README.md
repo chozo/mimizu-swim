@@ -36,6 +36,7 @@ npm run serve        # ビルドして http://localhost:8080/ で配信（favico
 npm test             # ルールと難易度（ブラウザ不要）。現在 27件すべて合格
 npm run test:screen  # 画面テスト（PW_CHROME_PATH または Google Chrome が必要）。画像は shots/（git管理外）
 npm run ogp          # OGP 画像 public/ogp.png を作り直す
+npm run promo        # 告知動画を作り直す（../video/ に出力、約1分）
 npm run deploy       # ビルドして Cloudflare Workers に公開
 node tests/bots.js   # 戦略ごとのクリア率を測る
 ```
@@ -53,6 +54,7 @@ public/                favicon.svg / ogp.png（公開ルート直下に置く）
 tests/                 自動テスト、自動操作のボット（bots.js）、ブラウザの起動（pw.js）
 tools/build.js         ビルド（src/ と three.js を index.html にまとめ、dist/ を作る）
 tools/ogp/             OGP 画像の生成
+tools/promo/           告知動画の撮影・台本・BGM の書き出し
 wrangler.jsonc         Cloudflare Workers の公開設定
 SPEC.md                仕様
 PROMPT_*.md            制作経緯の依頼文
@@ -67,6 +69,14 @@ dist/ shots/           生成物（git管理外）
 
 - `dist/mimizu-swim/` は、`index.html` に favicon の `<link>` を足し、`public/` の中身をコピーしたもの。
 - `public/ogp.png`（1200×630）は、鯉が突進してくるゲーム画面に題名と公開URLを重ねたもの。`public/favicon.svg` は水面の下を泳ぐミミズ。
+
+### 告知動画
+
+`npm run promo` で、縦型 1080×1920・約29秒の動画を `../video/mimizu-swim-promo.mp4` に書き出す（表紙は `-promo-cover.jpg`、一覧は `-promo-sheet.jpg`）。動画はリポジトリに含めない。
+
+- 台本は `tools/promo/scenario.js`、見た目は `tools/promo/promo.css`。泳ぎは `tests/bots.js` の人間寄りボットの自動操作で、乱数を固定しているので毎回同じ展開になる。
+- BGM はゲーム内の BGM。`tools/promo/make-bgm.mjs` がゲームの鳴らす音を記録し、同じ音色で1本の `bgm.wav` に書き出す（外部の音源なし）。効果音もゲームと同じ関数で鳴らす。
+- `PROMO_EVERY=15 npm run promo` … 確認用の一覧画像だけを撮る。`PROMO_ENCODE_ONLY=1 node tools/promo/record.mjs` … 撮り直さずに音と書き出しだけやり直す（`../video/work/` が残っている場合）。
 
 ### 検証済み（2026-12-25 時点）
 
@@ -87,7 +97,7 @@ dist/ shots/           生成物（git管理外）
 - iPhone 実機での速さ・操作感・音の聞こえ方（1フレーム約18.5万三角形と多めで、重さが懸念）
 - 人が遊んだときの難易度（上記クリア率は自動操作の値。終盤がきつすぎる／ぬるい場合は `CFG.rush` の `interval`・`speed`・`cap` で調整）
 - 「回避！」文字が通常速度で正しい位置に出るか
-- ゲーム一覧への掲載、Notion「ゲーム」DB登録、告知動画はまだ。フォルダの通し番号は 046
+- Notion「ゲーム」DB登録はまだ。フォルダの通し番号は 046
 
 ## ライセンス
 
